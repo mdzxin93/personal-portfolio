@@ -1,1 +1,1 @@
-export const SITE_URL = 'https://zainj.netlify.app'
+﻿export const SITE_URL = 'https://mohammedzainj.vercel.app'
