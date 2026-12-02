@@ -73,7 +73,7 @@ export default function WorkPage() {
 
       <footer className="work-index__footer">
         <span>HAVE A PROJECT IN MIND?</span>
-        <Link href="/#contact-section">Let's build something meaningful <span aria-hidden="true">↗</span></Link>
+        <Link href="/#contact-section">Let&apos;s build something meaningful <span aria-hidden="true">↗</span></Link>
       </footer>
     </main>
   );
