@@ -7,7 +7,6 @@ import { Trail } from "./TrailText";
 import LetsTalk from "./LetsTalk";
 import MenuButton from "./MenuButton";
 import Link from "next/link";
-import MusicButton from "./MusicButton";
 
 // Shared contact targets — Mohammed Zain J
 const EMAIL = "mohammedkhasiminfo@gmail.com";
@@ -49,15 +48,10 @@ function Navbar() {
 
   const [open, set] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [theme, setTheme] = useState("light");
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     set(true);
-    if (typeof window !== "undefined") {
-      const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-      setTheme(current);
-    }
   }, []);
 
   useEffect(() => {
@@ -80,16 +74,7 @@ function Navbar() {
     };
   }, []);
 
-  const toggleTheme = () => {
-    const next = theme === "light" ? "dark" : "light";
-    setTheme(next);
-    if (typeof document !== "undefined") {
-      document.documentElement.dataset.theme = next;
-    }
-    try {
-      localStorage.setItem("theme", next);
-    } catch (e) {}
-  };
+
 
   // Lock body scroll while the mobile menu is open so the user doesn't
   // accidentally scroll the page behind the overlay.
@@ -212,16 +197,6 @@ function Navbar() {
           </nav>
 
           <div className="mt-auto pt-8 flex flex-col gap-3">
-            <div className="flex items-center justify-between py-1">
-              <span className="text-fg-muted text-xs tracking-[0.2em] uppercase">Theme</span>
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="flex items-center gap-2 border border-fg/20 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider text-fg hover:bg-accent-soft transition-colors cursor-pointer"
-              >
-                <span>{theme === "dark" ? "☀️ LIGHT" : "🌙 DARK"}</span>
-              </button>
-            </div>
             <p className="text-fg-muted text-xs tracking-[0.2em] uppercase mt-1">Get in touch</p>
             <a
               href={`mailto:${EMAIL}`}
@@ -280,7 +255,6 @@ function Navbar() {
           </div>
           <div className="hidden lg:flex items-center justify-around font-AeonikMedium">
             <Trail open={open} className="flex">
-              <MusicButton />
               <LetsTalk />
               <MenuButton />
             </Trail>

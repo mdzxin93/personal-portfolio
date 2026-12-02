@@ -11,8 +11,28 @@ export async function generateMetadata({ params }) {
   const project = getEngineeringProject(params.slug);
   if (!project) return { title: "Project not found | Mohammed Zain" };
   return {
-    title: `${project.name} — Case Study | Mohammed Zain`,
+    title: `${project.name} — Project Case Study`,
     description: project.summary,
+    keywords: [
+      project.name,
+      project.category,
+      ...project.technologies,
+      'project case study',
+      'full-stack development',
+      'web application development',
+      'AI and automation projects',
+      'Mohammed Zain J',
+    ],
+    alternates: {
+      canonical: `/work/${project.slug}`,
+    },
+    openGraph: {
+      type: 'article',
+      title: `${project.name} — Project Case Study | Mohammed Zain J`,
+      description: project.summary,
+      url: `https://zainj.netlify.app/work/${project.slug}`,
+      siteName: 'Mohammed Zain J — Portfolio',
+    },
   };
 }
 

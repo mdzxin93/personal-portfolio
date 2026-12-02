@@ -73,7 +73,7 @@ const VideoTile = ({ src, poster, index = 0, canLoad = false }) => {
         if (entry.isIntersecting) startPreview();
         else stopPreview();
       },
-      { threshold: 0.15, rootMargin: "0px" }
+      { threshold: 0.2, rootMargin: "0px" }
     );
 
     observer.observe(video);
@@ -137,7 +137,6 @@ export default function TileReveal({
     const tiles = gridRef.current?.querySelectorAll(".tile");
     if (!tiles || tiles.length === 0) return;
 
-    // Keep mobile and reduced-motion experiences fully visible and static.
     const useStaticReveal = window.matchMedia(
       "(max-width: 768px), (prefers-reduced-motion: reduce)"
     ).matches;
@@ -233,7 +232,6 @@ export default function TileReveal({
     };
 
     loadScrollAnimation().catch(() => {
-      // The visible static layout remains available if the optional animation fails.
       setCanLoadVideos(true);
       setIsStatic(true);
     });
