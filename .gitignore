@@ -60,3 +60,5 @@ public/.mp4
 
 # Local Netlify folder
 .netlify
+
+.env*
