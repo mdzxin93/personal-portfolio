@@ -17,7 +17,7 @@ export const metadata = {
     template: '%s | Mohammed Zain J',
   },
   description: 'Mohammed Zain J is a full-stack web developer and AI automation developer based in Mysuru, Karnataka, India. Explore React, TypeScript, Python, REST API, AI agent, LLM integration, video automation, and technical SEO projects.',
-  applicationName: 'Mohammed Zain J Portfolio',
+  applicationName: 'Mohammed Zain J',
   authors: [{ name: 'Mohammed Zain J', url: siteUrl }],
   creator: 'Mohammed Zain J',
   publisher: 'Mohammed Zain J',
@@ -62,7 +62,7 @@ export const metadata = {
   openGraph: {
     type: 'website',
     url: siteUrl,
-    siteName: 'Mohammed Zain J — Portfolio',
+    siteName: 'Mohammed Zain J',
     title: 'Mohammed Zain J | Full-Stack Developer, AI & Automation Developer',
     description: 'Full-stack web development, AI agents and automation, LLM integrations, and technical SEO. Explore selected projects and engineering case studies.',
     locale: 'en_IN',
@@ -120,6 +120,14 @@ const personSchema = {
   ],
 }
 
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Mohammed Zain J',
+  alternateName: ['Mohammed Zain', 'mohammedzainj.vercel.app'],
+  url: siteUrl,
+}
+
 const themeBootstrap = `
   document.documentElement.dataset.theme = 'dark';
 `
@@ -134,6 +142,10 @@ export default function RootLayout({ children }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema).replace(/</g, '\\u003c') }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema).replace(/</g, '\\u003c') }}
         />
       </head>
       <body>{children}</body>
