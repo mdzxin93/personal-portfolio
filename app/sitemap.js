@@ -11,6 +11,12 @@ export default function sitemap() {
       changeFrequency: 'weekly',
       priority: 1,
     },
+    {
+      url: `${SITE_URL}/work`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
     ...engineeringProjects.map((project) => ({
       url: `${SITE_URL}/work/${project.slug}`,
       lastModified: now,
