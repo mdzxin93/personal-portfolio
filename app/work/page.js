@@ -3,9 +3,9 @@ import Link from "next/link";
 import { engineeringProjects } from "./projects";
 
 export const metadata = {
-  title: "Selected Work — Projects & Case Studies | Mohammed Zain J",
+  title: "Full-Stack Developer Portfolio | Web, AI & Software Projects",
   description:
-    "Explore selected software, AI, automation, GIS, cloud storage and business workflow projects by Mohammed Zain J.",
+    "Explore full-stack web development, React and Next.js applications, AI automation, Python tools, GIS, cloud storage, and software engineering case studies by Mohammed Zain J.",
   keywords: [
     "Mohammed Zain J projects",
     "developer portfolio projects",
@@ -17,17 +17,47 @@ export const metadata = {
   alternates: { canonical: "/work" },
   openGraph: {
     type: "website",
-    title: "Selected Work | Mohammed Zain J",
+    title: "Full-Stack, Web & AI Development Projects | Mohammed Zain J",
     description:
-      "A collection of software products, prototypes and engineering case studies.",
+      "Explore software products, full-stack applications, AI workflows, and engineering case studies built by Mohammed Zain J.",
     url: "https://mohammedzainj.vercel.app/work",
-    siteName: "Mohammed Zain J — Portfolio",
+    siteName: "Mohammed Zain J",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Full-Stack, Web & AI Development Projects | Mohammed Zain J",
+    description:
+      "Software products, full-stack applications, AI workflows, and engineering case studies.",
+    images: ["/hero-section.webp"],
   },
 };
+
+function getWorkStructuredData() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Selected Work — Mohammed Zain J",
+    description: "A portfolio collection of full-stack web, AI, automation, GIS, cloud, and software development projects.",
+    url: "https://mohammedzainj.vercel.app/work",
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: engineeringProjects.map((project, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: project.name,
+        url: `https://mohammedzainj.vercel.app/work/${project.slug}`,
+      })),
+    },
+  };
+}
 
 export default function WorkPage() {
   return (
     <main className="work-index">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(getWorkStructuredData()).replace(/</g, "\\u003c") }}
+      />
       <nav className="work-index__crumb" aria-label="Breadcrumb">
         <Link href="/">Home</Link><span>/</span><span>Selected work</span>
       </nav>

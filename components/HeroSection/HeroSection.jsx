@@ -193,7 +193,7 @@ const HeroSection = () => {
             style={{ fontFamily: "'AeonikBold', 'Inter', sans-serif", textWrap: "balance" }}
           >
             <span className="block whitespace-nowrap">Full-Stack</span>
-            <span className="block whitespace-nowrap">&amp; AI Enthusiast</span>
+            <span className="block whitespace-nowrap">Developer &amp; AI</span>
             <span className="mt-2 lg:mt-3 block text-[0.58rem] lg:text-[clamp(0.78rem,1.25vw,1.05rem)] font-semibold leading-tight tracking-[0.14em] lg:tracking-[0.2em] text-white/75 lg:text-fg-muted/80">FULL-STACK DEVELOPMENT · AI · TECHNICAL SEO</span>
           </h1>
 
@@ -201,7 +201,7 @@ const HeroSection = () => {
             className="text-[11px] sm:text-base text-white/80 lg:text-fg-muted leading-[1.5] lg:leading-[1.7] mb-4 lg:mb-8 max-w-[42ch] line-clamp-2 lg:line-clamp-none"
             style={{ fontFamily: "'Inter', sans-serif" }}
           >
-            I build thoughtful, scalable web experiences and integrate practical AI features into products using modern web technologies and LLM APIs.
+            I am a web developer based in Mysuru, Karnataka, building thoughtful, scalable web applications and practical AI features with modern web technologies and LLM APIs.
           </p>
 
           {/* View Work & Download CV Buttons */}

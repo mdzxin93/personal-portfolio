@@ -2,19 +2,31 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { engineeringProjects, getEngineeringProject } from "../projects";
+import { SITE_URL } from "../../site-config";
 
 export function generateStaticParams() {
   return engineeringProjects.map((project) => ({ slug: project.slug }));
 }
 
+const PROJECT_SEARCH_INTENT = {
+  autoeditor: "AI Video Editing Workflow",
+  agrimap: "Agricultural GIS Desktop Application",
+  oilflow: "Oil Collection & Customer Management App",
+  cloudnas: "Cloud Storage & File Sharing Application",
+  "moped-momos": "Restaurant Ordering & Kitchen Workflow",
+  "titan-watches-voice-analysis": "WhatsApp Voice Transcription & Store Workflow",
+};
+
 export async function generateMetadata({ params }) {
   const project = getEngineeringProject(params.slug);
   if (!project) return { title: "Project not found | Mohammed Zain" };
+  const searchIntent = PROJECT_SEARCH_INTENT[project.slug] || project.category;
   return {
-    title: `${project.name} — Project Case Study`,
+    title: `${project.name} — ${searchIntent} | Mohammed Zain J`,
     description: project.summary,
     keywords: [
       project.name,
+      searchIntent,
       project.category,
       ...project.technologies,
       'project case study',
@@ -30,8 +42,15 @@ export async function generateMetadata({ params }) {
       type: 'article',
       title: `${project.name} — Project Case Study | Mohammed Zain J`,
       description: project.summary,
-      url: `https://zainj.netlify.app/work/${project.slug}`,
-      siteName: 'Mohammed Zain J — Portfolio',
+      url: `${SITE_URL}/work/${project.slug}`,
+      siteName: 'Mohammed Zain J',
+      images: [{ url: `${SITE_URL}${project.image || "/hero-section.webp"}`, alt: `${project.name} project preview` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.name} — Project Case Study | Mohammed Zain J`,
+      description: project.summary,
+      images: [`${SITE_URL}${project.image || "/hero-section.webp"}`],
     },
   };
 }
@@ -71,8 +90,31 @@ export default function ProjectCaseStudy({ params }) {
   const project = getEngineeringProject(params.slug);
   if (!project) notFound();
 
+  const projectSchema = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.name,
+    description: project.summary,
+    url: `${SITE_URL}/work/${project.slug}`,
+    image: project.image ? `${SITE_URL}${project.image}` : undefined,
+    creator: { "@type": "Person", name: "Mohammed Zain J", url: SITE_URL },
+    keywords: [...project.technologies, project.category, "project case study"].join(", "),
+    isPartOf: { "@type": "WebSite", name: "Mohammed Zain J", url: SITE_URL },
+  };
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Selected Work", item: `${SITE_URL}/work` },
+      { "@type": "ListItem", position: 3, name: project.name, item: `${SITE_URL}/work/${project.slug}` },
+    ],
+  };
+
   return (
     <main className="case-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }} />
       <nav className="case-breadcrumb" aria-label="Breadcrumb">
         <Link href="/">Home</Link><span>/</span><Link href="/#case-studies">Case studies</Link><span>/</span><span>{project.name}</span>
       </nav>
