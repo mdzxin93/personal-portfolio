@@ -22,7 +22,7 @@ export async function generateMetadata({ params }) {
   if (!project) return { title: "Project not found | Mohammed Zain" };
   const searchIntent = PROJECT_SEARCH_INTENT[project.slug] || project.category;
   return {
-    title: `${project.name} — ${searchIntent} | Mohammed Zain J`,
+    title: `${project.name} — ${searchIntent}`,
     description: project.summary,
     keywords: [
       project.name,
